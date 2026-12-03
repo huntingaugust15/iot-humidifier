@@ -37,5 +37,5 @@ $('#travelSkip').addEventListener('click',()=>{stopTravel();travelStep=5;boardOu
 const packetResize=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!$('#mqttPacket').hidden&&$('#mqttPacket').dataset.arrived==='true'&&packetDestination&&$('#mqttScene').clientWidth)parkPacket(packetDestination);}):null;if(packetResize)packetResize.observe($('#mqttScene'));window.addEventListener('resize',()=>{if(!$('#mqttPacket').hidden&&packetDestination)parkPacket(packetDestination);});
 
 function resetJourney(){stopTravel();travelStep=0;travelValue=1;manualTravel=false;updateMode();boardOutput(0);virtualOutput(0);$('#commandReadout').textContent='button：0';$('#stateReadout').textContent='led：0';$('#demoOn').setAttribute('aria-pressed','false');$('#demoOff').setAttribute('aria-pressed','true');journeyProgress(0);setCaption('按「開啟 · 1」播放完整旅程；也可切至逐步模式。');}
-document.addEventListener('lesson:slide',e=>{if(e.detail===7)resetJourney();else stopTravel();});resetJourney();document.querySelector('.mqtt-effects-slide').dataset.interactiveReady='true';
+document.addEventListener('lesson:slide',e=>{if(document.querySelectorAll('.slide')[e.detail]===document.querySelector('.mqtt-effects-slide'))resetJourney();else stopTravel();});resetJourney();document.querySelector('.mqtt-effects-slide').dataset.interactiveReady='true';
 })();
