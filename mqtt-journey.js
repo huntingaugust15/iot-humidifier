@@ -8,7 +8,7 @@ let packetDestination=null;
 const ARRIVAL_HOLD_MS=3000,TRAVEL_MS=1100;
 function stopTravel(clearPacket=true){travelVersion++;const p=$('#mqttPacket');p.style.transition='none';if(clearPacket){p.hidden=true;packetDestination=null;p.dataset.arrived='false';}else if(!p.hidden&&packetDestination){parkPacket(packetDestination);}}
 function lamp(id,on){$(id).classList.toggle('on',Boolean(on));}
-function boardOutput(on){lamp('#mistSymbol',on);lamp('#physicalLed',on);$('#mistStatus').textContent='D5：'+(on?'噴霧（示意）':'停霧');}
+function boardOutput(on){lamp('#mistSymbol',on);lamp('#physicalLed',on);$('#mistStatus').textContent='D5：'+(on?'噴霧':'停霧');}
 function virtualOutput(on){lamp('#virtualLed',on);}
 function journeyProgress(n){$$('[data-journey-step]').forEach(s=>{const k=Number(s.dataset.journeyStep);s.classList.toggle('is-current',k===n);s.classList.toggle('is-done',k<n);});$$('.journey-active').forEach(e=>e.classList.remove('journey-active'));const ids={1:'#mqttMixio',2:'#mqttBroker',3:'#mqttBoard',4:'#mqttReturnBroker',5:'#mqttVirtual'};if(ids[n])$(ids[n]).classList.add('journey-active');}
 function point(id,packetWidth=0){const r=$(id).getBoundingClientRect(),s=$('#mqttScene').getBoundingClientRect();let x=r.left-s.left+r.width/2,y=r.top-s.top+r.height/2;if(['#mqttBroker','#mqttReturnBroker','#mqttVirtual'].includes(id))x=r.right-s.left+packetWidth/2+9;if(id==='#mqttBroker'&&s.width>=700)y+=48;if(id==='#mqttBoard'){y+=48;x=r.left-s.left-packetWidth/2-9;if(s.width<700){x=r.right-s.left-packetWidth/2-12;y=r.top-s.top+30;}}x=Math.max(packetWidth/2+4,Math.min(s.width-packetWidth/2-4,x));return{x,y};}
@@ -31,7 +31,7 @@ function setCaption(text){$('#journeyCaption').textContent=text+(manualTravel&&t
 $('#travelMode').addEventListener('click',()=>{stopTravel(false);manualTravel=!manualTravel;updateMode();if(manualTravel){$('#journeyCaption').textContent='逐步模式：按「下一步」開始或繼續。';}else if(travelStep>0&&travelStep<5){setCaption('已切至自動模式，繼續播放。');autoTravel();}else{setCaption('自動模式：按「開啟 · 1」或「關閉 · 0」播放。');}});
 $('#travelNext').addEventListener('click',()=>{stopTravel(false);manualTravel=true;updateMode();if(travelStep===0||travelStep>=5)initTravel(travelValue);performTravel(travelStep+1,travelVersion);});
 $('#travelReplay').addEventListener('click',()=>startTravel(travelValue));
-$('#travelSkip').addEventListener('click',()=>{stopTravel();travelStep=5;boardOutput(travelValue);virtualOutput(travelValue);parkPacket('#mqttVirtual','led：'+travelValue);$('#stateReadout').textContent='led：'+travelValue;journeyProgress(5);$('#journeyCaption').textContent='結果：'+(travelValue?'有霧、D6燈亮、平台燈亮。':'停霧、D6燈滅、平台燈滅。')+'（示意）';});
+$('#travelSkip').addEventListener('click',()=>{stopTravel();travelStep=5;boardOutput(travelValue);virtualOutput(travelValue);parkPacket('#mqttVirtual','led：'+travelValue);$('#stateReadout').textContent='led：'+travelValue;journeyProgress(5);$('#journeyCaption').textContent='結果：'+(travelValue?'有霧、D6燈亮、平台燈亮。':'停霧、D6燈滅、平台燈滅。')+'';});
 
 
 const packetResize=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!$('#mqttPacket').hidden&&$('#mqttPacket').dataset.arrived==='true'&&packetDestination&&$('#mqttScene').clientWidth)parkPacket(packetDestination);}):null;if(packetResize)packetResize.observe($('#mqttScene'));window.addEventListener('resize',()=>{if(!$('#mqttPacket').hidden&&packetDestination)parkPacket(packetDestination);});
