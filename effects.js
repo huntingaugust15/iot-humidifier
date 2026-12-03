@@ -42,16 +42,8 @@ async function runTrace(v){initTrace(v);const version=traceVersion;for(let n=1;n
 $('#codeOne').addEventListener('click',()=>runTrace(1));$('#codeZero').addEventListener('click',()=>runTrace(0));$('#codeReplay').addEventListener('click',()=>runTrace(traceValue));$('#codeNext').addEventListener('click',()=>{traceVersion++;if(traceStep===0||traceStep===3)initTrace(traceValue);stepTrace(traceStep+1);});
 $$('[data-code-focus="taskABlocks"]').forEach(b=>b.addEventListener('click',()=>{traceVersion++;$('#codeTraceHighlight').setAttribute('visibility','hidden');$$('.trace-current').forEach(e=>e.classList.remove('trace-current'));$$('.trace-result').forEach(e=>e.hidden=true);$('#codeTraceCaption').textContent='選擇收到1或0，觀察積木與輸出如何對應。';}));
 
-const newsFocusData=[
-[{label:'水箱用水',x:18,y:76,box:[65,360,590,570],text:'本專案使用蒸餾水；水箱與棉芯仍須保持清潔。'},{label:'棉芯供水',x:25,y:49,box:[75,360,580,570],text:'棉芯把水送到頂部，再由霧化片產生水霧。'},{label:'三項提醒',x:64,y:26,box:[700,225,1140,610],text:'水質與清潔、不隨意添加、按需要加濕。'}],
-[{label:'選水',x:24,y:39,box:[60,240,600,680],text:'本專案使用蒸餾水，減少水中礦物質。'},{label:'換水',x:55,y:43,box:[655,240,590,680],text:'倒掉剩水、清理水箱，再加入新水。'},{label:'清潔',x:85,y:40,box:[1250,240,600,680],text:'先斷電，再按模組說明清潔水箱及出霧口。'}],
-[{label:'不加添加物',x:49,y:38,box:[85,215,1740,445],text:'不向本專案水箱加入精油、香水或消毒劑。'},{label:'用水規則',x:75,y:73,box:[1000,675,810,300],text:'只加蒸餾水；香味不代表適合吸入。'}],
-[{label:'水電分隔',x:22,y:51,box:[70,250,940,635],text:'水箱及霧流與主板、接點分隔，避免濺水或冷凝水。'},{label:'電子元件',x:40,y:62,box:[90,260,930,620],text:'元件固定、出霧暢通；DHT11避開水霧直吹。'},{label:'按需控制',x:79,y:72,box:[1020,260,820,640],text:'先完成MixIO手動開關，再加入自動模式及可調目標濕度。'}]
-];
 function fitLayer(img,layer,canvas){if(!img.naturalWidth||!canvas.clientWidth)return;const r=img.getBoundingClientRect(),p=canvas.getBoundingClientRect(),ratio=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight),w=img.naturalWidth*ratio,h=img.naturalHeight*ratio;Object.assign(layer.style,{left:(r.left-p.left+(r.width-w)/2)+'px',top:(r.top-p.top+(r.height-h)/2)+'px',width:w+'px',height:h+'px'});}
-function openNewsFocus(n,index){const item=newsFocusData[n-1][index];$('#newsFocusTitle').textContent=item.label;$('#newsFocusText').textContent=item.text;$('#newsFocusImage').setAttribute('href','assets/news-pack-'+n+'.png');$('#newsFocusSVG').setAttribute('viewBox',item.box.join(' '));item.box.forEach((v,i)=>$('#newsFocusCrop').setAttribute(['x','y','width','height'][i],v));$('#newsFocusDialog').showModal();}
-function newsHotspots(){const selected=$('[data-news-page][aria-pressed="true"]'),n=Number(selected?.dataset.newsPage||1),layer=$('#newsHotspots');layer.replaceChildren();newsFocusData[n-1].forEach((item,i)=>{const b=document.createElement('button');b.className='news-hotspot';b.textContent=String(i+1);b.title=item.label;b.setAttribute('aria-label','聚焦：'+item.label);b.style.left=item.x+'%';b.style.top=item.y+'%';b.addEventListener('click',()=>openNewsFocus(n,i));layer.append(b);});fitLayer($('#newsPackImg'),layer,$('#newsCanvas'));}
-$$('[data-news-page]').forEach(b=>b.addEventListener('click',newsHotspots));$('#newsPackImg').addEventListener('load',newsHotspots);
+
 
 let engineering=false;
 const engineeringDefaults=[
@@ -84,6 +76,6 @@ $('#sketchImg').addEventListener('load',cropSketch);
 function syncDesign(){engineeringIntro();placeZones();cropSketch();}
 document.addEventListener('lesson:design',syncDesign);$('#designImg').addEventListener('load',placeZones);
 document.addEventListener('lesson:slide',()=>{stopTravel();traceVersion++;});
-const resize=new ResizeObserver(()=>{fitLayer($('#newsPackImg'),$('#newsHotspots'),$('#newsCanvas'));if(engineering)placeZones();});resize.observe($('#newsCanvas'));resize.observe($('#designCanvas'));
-newsHotspots();syncDesign();
+const resize=new ResizeObserver(()=>{if(engineering)placeZones();});resize.observe($('#designCanvas'));
+syncDesign();
 })();

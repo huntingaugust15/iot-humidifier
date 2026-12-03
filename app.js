@@ -19,14 +19,6 @@ function designChange(){const n=Number($('#designSelect').value);$('#sketchImg')
 $('#designSelect').addEventListener('change',()=>{stopGallery();designChange();});$('#galleryAuto').addEventListener('click',()=>{if(galleryTimer){stopGallery();return;}$('#galleryAuto').textContent='停止輪播';$('#galleryAuto').setAttribute('aria-pressed','true');galleryTimer=setInterval(()=>{$('#designSelect').value=String(Number($('#designSelect').value)%designNames.length+1);designChange();},7000);});
 
 
-const newsPages=[{title:'新聞導讀',alt:'新聞導讀：加濕器須注意水質與清潔、不隨意添加，以及按需要加濕；新聞標題的毒霧不代表使用水喉水必然致病。'},{title:'用水與清潔',alt:'選水與清潔：本專案使用蒸餾水；換水及清潔水箱，棉芯按要求保養或更換；先斷電再清潔。'},{title:'精油與添加物',alt:'不向本專案水箱加入精油、香水或消毒劑；香味不代表適合吸入。'},{title:'工程設計與控制',alt:'工程設計：水電分隔、模型元件固定、出霧口暢通，DHT11避開水霧直吹；先完成手動開關，再加入自動模式及目標濕度。'}];
-$$('[data-news-page]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.newsPage);const img=$('#newsPackImg');img.src='assets/news-pack-'+n+'.png';img.alt=newsPages[n-1].alt;$('#newsPackTitle').textContent=newsPages[n-1].title+' · '+n+'／4';$$('[data-news-page]').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));}));
-$$('[data-code-focus]').forEach(b=>b.addEventListener('click',()=>{
- const id=b.dataset.codeFocus;$('#'+id+'View').setAttribute('viewBox',b.dataset.viewbox);const box=b.dataset.viewbox.split(' ');['x','y','width','height'].forEach((a,i)=>$('#'+id+'Crop').setAttribute(a,box[i]));
- const peers=$$('[data-code-focus="'+id+'"]');peers.forEach(p=>p.setAttribute('aria-pressed',String(p===b)));
- const li=b.closest('.slide').querySelectorAll('.platform-settings ol>li,.auto-code-summary ol>li');
- const pos=peers.indexOf(b)-1;li.forEach((p,i)=>p.classList.toggle('focus-current',i===pos));
-}));
 $$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const img=$('#'+b.dataset.zoom);$('#zoomImg').src=img.src;$('#zoomImg').alt=img.alt;$('#zoomDialog').showModal();}));
 $$('video').forEach(v=>v.addEventListener('error',()=>toast('影片未能播放，請重新整理頁面。')));
 function fromHash(){const n=Number((location.hash.match(/^#p(\d+)$/)||[])[1])-1;go(Number.isFinite(n)?n:0);}
