@@ -68,3 +68,13 @@ body.focus-layout .project-cover .cover-sketch{min-width:0;min-height:0;height:9
 body.focus-layout .project-cover .cover-sketch svg{display:block;width:100%;height:100%;overflow:hidden}
 body.focus-layout .slide.project-cover h1{position:relative;z-index:1;max-width:96%;text-wrap:nowrap}
 @media(max-width:900px){body.focus-layout .project-cover .cover-sketch-row{gap:10px;padding:5px 2px;left:0;right:0}body.focus-layout .project-cover .cover-sketch-bottom{gap:14px;left:1%;right:1%}body.focus-layout .project-cover .cover-sketch{padding:4px;height:86%}}
+
+/* Practical task overview and eClass follow-up. */
+body.focus-layout .slide.operation-divider.active{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+body.focus-layout .slide.operation-divider h1{font-size:clamp(52px,7vw,104px);letter-spacing:.12em;text-indent:.12em;margin:0 0 10px}
+body.focus-layout .operation-overview{display:flex;flex-direction:column;gap:22px;align-items:center;width:min(1120px,100%)}
+body.focus-layout .operation-task-line{display:flex;justify-content:center;align-items:baseline;gap:20px;font-size:clamp(23px,2.5vw,36px);line-height:1.45;margin:0}
+body.focus-layout .operation-task-line b{color:var(--teal);white-space:nowrap;font-weight:800}
+body.focus-layout .operation-eclass{margin:12px 0 0;font-size:clamp(21px,2.1vw,30px);font-weight:750;line-height:1.5;text-align:center}
+body.focus-layout .operation-eclass mark{display:inline-block;padding:12px 22px;border-radius:7px;background:#ffe58a;color:#102b43;box-decoration-break:clone}
+@media(max-width:900px){body.focus-layout .slide.operation-divider.active{gap:24px}body.focus-layout .operation-overview{gap:20px}body.focus-layout .operation-task-line{gap:10px;text-align:left}body.focus-layout .operation-eclass{font-size:21px;margin-top:7px}body.focus-layout .operation-eclass mark{padding:12px 14px}}
