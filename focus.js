@@ -1,0 +1,19 @@
+'use strict';
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+$$('[data-principle-focus]').forEach(b=>b.addEventListener('click',()=>{const photo=b.dataset.principleFocus==='photo';$('#modulePhotoPanel').hidden=!photo;$('#principleVideoPanel').hidden=photo;if(photo)$('#principleVideo').pause();$$('[data-principle-focus]').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));}));
+let wireComponent='humidifier',wireIndex=0;
+function wireRows(){return Array.from((wireComponent==='humidifier'?$('#wireHumidifier'):$('#wireLed')).querySelectorAll('tbody tr'));}
+function paintWire(){wireRows().forEach((r,i)=>{r.classList.toggle('wire-current',i===wireIndex);r.classList.toggle('wire-muted',wireIndex>=0&&i!==wireIndex);});}
+$$('[data-wiring-component]').forEach(b=>b.addEventListener('click',()=>{wireComponent=b.dataset.wiringComponent;wireIndex=0;$('#wireHumidifier').hidden=wireComponent!=='humidifier';$('#wireLed').hidden=wireComponent!=='led';$$('[data-wiring-component]').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));paintWire();}));
+$('#wireNext').addEventListener('click',()=>{wireIndex=(wireIndex+1)%wireRows().length;paintWire();});$('#wireAll').addEventListener('click',()=>{wireIndex=-1;paintWire();});paintWire();
+
+let bWireIndex=0;const bWireRows=Array.from(document.querySelectorAll('.b-wiring-table tbody tr'));
+function paintBWire(){bWireRows.forEach((r,i)=>{r.classList.toggle('wire-current',i===bWireIndex);r.classList.toggle('wire-muted',bWireIndex>=0&&i!==bWireIndex);});}
+$('#bWireNext').addEventListener('click',()=>{bWireIndex=(bWireIndex+1)%bWireRows.length;paintBWire();});$('#bWireAll').addEventListener('click',()=>{bWireIndex=-1;paintBWire();});paintBWire();
+const platforms={A:{full:[0,0,1134,690],caption:'選擇一個組件，查看下方的主題及設定。',items:{button:{box:[825,255,275,250],title:'開關按鍵',text:'主題 button ｜ 開啟＝1，關閉＝0',caption:'標題設為「啟動加濕器」，儲存設定。'},led:{box:[860,500,190,170],title:'指示燈',text:'主題 led ｜ 收到1亮，收到0滅',caption:'指示燈接收主板回傳的狀態。'}}},B:{full:[0,0,439,328],caption:'選擇模式開關或濕度滑桿，查看主題及設定。',items:{auto:{box:[15,0,143,142],title:'手自動模式開關',text:'主題 auto ｜ 0＝手動，1＝自動',caption:'組件：開關按鍵。'},slider:{box:[0,165,405,145],title:'目標濕度滑桿',text:'主題 slider ｜ 預設目標濕度50%',caption:'圖中59是調整示例；預設50，與變數初值一致。'}}}};
+function pickPlatform(value){const [task,key]=value.split(':'),config=platforms[task],item=config.items[key],box=item?item.box:config.full;$('#platform'+task+'View').setAttribute('viewBox',box.join(' '));box.forEach((v,i)=>$('#platform'+task+'Crop').setAttribute(['x','y','width','height'][i],v));const info=$('#platform'+task+'Detail');info.querySelector('b').textContent=item?item.title:'先看平台全貌';info.querySelector('p').textContent=item?item.text:'點選一個組件，再設定它的主題與數值。';$('#platform'+task+'Caption').textContent=item?item.caption:config.caption;$$('[data-platform-focus^="'+task+':"]').forEach(b=>{const active=b.dataset.platformFocus===value;if(b.tagName.toLowerCase()==='rect'){b.setAttribute('visibility',key==='full'?'visible':'hidden');b.setAttribute('tabindex',key==='full'?'0':'-1');b.setAttribute('aria-hidden',String(key!=='full'));}else b.setAttribute('aria-pressed',String(active));});}
+$$('[data-platform-focus]').forEach(b=>{b.addEventListener('click',()=>pickPlatform(b.dataset.platformFocus));if(b.tagName.toLowerCase()==='rect')b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pickPlatform(b.dataset.platformFocus);}});});
+$$('[data-video-lesson]').forEach(b=>b.addEventListener('click',()=>{const mode=b.dataset.videoLesson==='mode';$('#modeLesson').hidden=!mode;$('#targetLesson').hidden=mode;(mode?$('#targetVideo'):$('#modeVideo')).pause();$$('[data-video-lesson]').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));}));
+$$('.video-thoughts').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.closest('.video-card').querySelector('video').pause();}));
+})();
