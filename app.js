@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=(s)=>document.querySelector(s);const $$=(s)=>Array.from(document.querySelectorAll(s));
-const stages=[{"name":"目標與日程","start":0},{"name":"生活新聞","start":2},{"name":"霧化原理","start":3},{"name":"恢復進度","start":4},{"name":"任務A","start":5},{"name":"任務B","start":10},{"name":"設計銜接","start":13}];
+const stages=[{"name":"目標與日程","start":0},{"name":"生活新聞","start":2},{"name":"霧化原理","start":3},{"name":"恢復進度","start":4},{"name":"任務A","start":5},{"name":"任務B","start":10},{"name":"設計銜接","start":14}];
 const slides=$$('.slide');let current=0;let galleryTimer=null;let toastTimer;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);}
 stages.forEach((s,i)=>{const b=document.createElement('button');b.className='stage-btn';b.textContent=s.name;b.addEventListener('click',()=>go(s.start));b.dataset.stage=i;$('#stageNav').append(b);});
