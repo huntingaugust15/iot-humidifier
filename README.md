@@ -13,4 +13,4 @@ GitHub Pages網址：https://huntingaugust15.github.io/iot-humidifier/
 
 教件使用獨立的iot-humidifier倉庫，從main分支根目錄發布。所有素材使用相對路徑。
 
-學生草圖已去除姓名及學號欄。兩段任務B影片位置預留；網頁控制僅為示意，不連接實物或MQTT。
+學生草圖已去除姓名及學號欄。任務B兩段教學影片待加入，已提供完整積木及測試步驟；網頁控制僅為示意，不連接實物或MQTT。
