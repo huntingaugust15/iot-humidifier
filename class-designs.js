@@ -188,22 +188,22 @@ window.lessonDesignCatalog={
           76
         ],
         "circuit": [
-          77,
-          85
+          47,
+          83
         ],
         "mist": [
-          46.2,
-          82
+          45.6,
+          71.8
         ]
       },
       "mist": {
         "emitters": [
           {
-            "x": 0.462,
-            "y": 0.82
+            "x": 0.456,
+            "y": 0.718
           }
         ],
-        "rise": 0.2,
+        "rise": 0.17,
         "drift": 0.015,
         "spread": 0.025,
         "radius": 0.012,
@@ -213,7 +213,8 @@ window.lessonDesignCatalog={
       "presentation": {
         "scale": 1,
         "origin": "50% 50%"
-      }
+      },
+      "image": "assets/design-14.jpg?v=20261211-cloud-v2"
     }
   }
 };
