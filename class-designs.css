@@ -1,0 +1,8 @@
+/* Class selector stays with the work selector in the same focused toolbar. */
+body.focus-layout .gallery-tools{gap:8px 12px;align-items:center;flex-wrap:wrap}
+body.focus-layout .gallery-tools label{font-size:19px;font-weight:700;color:var(--navy)}
+body.focus-layout .gallery-tools select{font-size:21px;min-height:44px;max-width:300px}
+body.focus-layout #classSelect{min-width:128px;font-weight:750;border:2px solid var(--teal);background:#e8f4f4;color:var(--navy)}
+body.focus-layout #designSelect{min-width:218px}
+body.focus-layout .gallery-heading{gap:10px}
+@media(max-width:900px){body.focus-layout .gallery-tools{gap:8px}body.focus-layout .gallery-tools label{font-size:18px}body.focus-layout .gallery-tools select{font-size:19px;max-width:100%}body.focus-layout #designSelect{min-width:190px}}

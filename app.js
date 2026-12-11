@@ -14,10 +14,16 @@ document.addEventListener('keydown',e=>{if($$('dialog').some(d=>d.open)||/^(INPU
 $$('.reveal-card').forEach(b=>b.addEventListener('click',()=>{const expanded=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!expanded));b.querySelector('.answer').hidden=expanded;b.querySelector('.prompt').hidden=!expanded;}));
 $$('.reveal-btn').forEach(b=>b.addEventListener('click',()=>{const target=$('#'+b.dataset.answer);target.hidden=!target.hidden;b.setAttribute('aria-expanded',String(!target.hidden));b.textContent=target.hidden?'顯示說明':'收起說明';}));
 $('#replay').addEventListener('click',()=>{const v=$('#principleVideo');v.currentTime=0;v.play().catch(()=>toast('請使用影片上的播放按鈕。'));});
-const designNames=['直立機箱','雲上浮島城堡','風車小屋','蒸汽火車','石中劍','山水樹景','鯨魚','笑臉小火車','分類帽'];designNames.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+' · '+n;$('#designSelect').append(o);});
-function designChange(){const n=Number($('#designSelect').value);$('#sketchImg').src='assets/sketch-'+n+'.png';$('#sketchImg').alt='設計'+n+'：'+designNames[n-1]+'的學生原草圖';$('#designImg').src='assets/design-'+n+'.png';$('#designImg').alt=designNames[n-1]+'AI外觀示意';document.dispatchEvent(new CustomEvent('lesson:design',{detail:n}));}
-$('#designSelect').addEventListener('change',()=>{stopGallery();designChange();});$('#galleryAuto').addEventListener('click',()=>{if(galleryTimer){stopGallery();return;}$('#galleryAuto').textContent='停止輪播';$('#galleryAuto').setAttribute('aria-pressed','true');galleryTimer=setInterval(()=>{$('#designSelect').value=String(Number($('#designSelect').value)%designNames.length+1);designChange();},7000);});
-
+const catalog=window.lessonDesignCatalog;
+const designNames=catalog.names;
+const rememberedDesigns={SC3A:10,SC3B:1};
+function selectedClass(){return catalog.classes.find(c=>c.id===$('#classSelect').value)||catalog.classes[0];}
+function populateDesigns(){const group=selectedClass();$('#designSelect').replaceChildren();group.designs.forEach((n,i)=>{const o=document.createElement('option');o.value=String(n);o.textContent=(i+1)+' · '+designNames[n-1];$('#designSelect').append(o);});$('#designSelect').value=String(rememberedDesigns[group.id]||group.designs[0]);}
+function designChange(){const n=Number($('#designSelect').value),group=selectedClass();rememberedDesigns[group.id]=n;document.body.dataset.designClass=group.id;$('#sketchImg').src='assets/sketch-'+n+'.png';$('#sketchImg').alt=group.name+'：'+designNames[n-1]+'的學生原草圖';$('#designImg').src='assets/design-'+n+(n>9?'.jpg':'.png');const presentation=catalog.extras[n]?.presentation;$('#designImg').style.transform=presentation?'scale('+presentation.scale+')':'';$('#designImg').style.transformOrigin=presentation?.origin||'';$('#designImg').alt=group.name+'：'+designNames[n-1]+'AI外觀預想圖';$('#sketchPanel figcaption').textContent=group.name+' · 學生原草圖';$('#aiPanel figcaption').firstChild.textContent=group.name+' · AI外觀預想圖 ';document.dispatchEvent(new CustomEvent('lesson:design',{detail:n}));}
+$('#classSelect').addEventListener('change',()=>{stopGallery();populateDesigns();designChange();});
+$('#designSelect').addEventListener('change',()=>{stopGallery();designChange();});
+$('#galleryAuto').addEventListener('click',()=>{if(galleryTimer){stopGallery();return;}$('#galleryAuto').textContent='停止輪播';$('#galleryAuto').setAttribute('aria-pressed','true');galleryTimer=setInterval(()=>{const ids=selectedClass().designs,index=ids.indexOf(Number($('#designSelect').value));$('#designSelect').value=String(ids[(index+1)%ids.length]);designChange();},7000);});
+populateDesigns();designChange();
 
 $$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const img=$('#'+b.dataset.zoom);$('#zoomImg').src=img.src;$('#zoomImg').alt=img.alt;$('#zoomDialog').showModal();}));
 $$('video').forEach(v=>v.addEventListener('error',()=>toast('影片未能播放，請重新整理頁面。')));
